@@ -30,7 +30,7 @@ jobs:
           RUN_NUM: ${{ github.run_number }}
         run: |
           git config user.name "Grid Bot"
-          git config user.email "bot@://github.com"
+          git config user.email "bot@users.noreply.github.com"
           mkdir -p checkpoints/active checkpoints/fallback
 
           # Auto-create world.json if missing
@@ -115,11 +115,11 @@ jobs:
           # Transfer window (30s test; change to 1800 for 30 mins)
           sleep 30
 
-          # Backup checkpoint before closing
+          # Pull remote updates BEFORE modifying checkpoints/fallback
+          git pull --rebase
           rm -rf checkpoints/fallback/*
           cp -r checkpoints/active/* checkpoints/fallback/
 
-          git pull --rebase
           NOW=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
           jq --arg now "$NOW" --arg rid "$RUN_ID" --arg rnum "$RUN_NUM" \
             '.phase="WORLD_CLOSING" | .transferWindowOpen=false | .entities[].crossed=true | .telemetry={"workflow":"grid-alpha.yml","runId":$rid,"runNumber":$rnum,"lastHeartbeat":$now} | .logs = (.logs + [{"type":"rift","text":"[CLOSING]: Transfer window closed. Alpha shutting down."}] | .[-25:])' \
