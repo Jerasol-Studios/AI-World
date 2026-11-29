@@ -30,7 +30,7 @@ jobs:
           RUN_NUM: ${{ github.run_number }}
         run: |
           git config user.name "Grid Bot"
-          git config user.email "bot@://github.com"
+          git config user.email "bot@users.noreply.github.com"
 
           push_state() {
             for attempt in 1 2 3 4 5; do
@@ -41,6 +41,7 @@ jobs:
             done
           }
 
+          git pull --rebase
           NOW=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
           jq --arg now "$NOW" --arg rid "$RUN_ID" --arg rnum "$RUN_NUM" \
             '.incomingServerReady=true | .telemetry={"workflow":"grid-beta.yml","runId":$rid,"runNumber":$rnum,"lastHeartbeat":$now}' \
@@ -54,6 +55,7 @@ jobs:
             sleep 4
           done
 
+          git pull --rebase
           NOW=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
           jq --arg s "$SESSION" --arg now "$NOW" --arg rid "$RUN_ID" --arg rnum "$RUN_NUM" \
             '.server="BETA" | .nextServer="ALPHA" | .session=($s|tonumber) | .phase="ACTIVE_SIMULATION" | .transferWindowOpen=false | .incomingServerReady=false | .entities[].crossed=false | .telemetry={"workflow":"grid-beta.yml","runId":$rid,"runNumber":$rnum,"lastHeartbeat":$now} | .logs = (.logs + [{"type":"system","text":"[BETA]: Session #\($s) active (Run #\($rnum)). Welcome through the Rift."}] | .[-25:])' \
@@ -84,6 +86,15 @@ jobs:
           RUN_ID: ${{ github.run_id }}
           RUN_NUM: ${{ github.run_number }}
         run: |
+          push_state() {
+            for attempt in 1 2 3 4 5; do
+              git add checkpoints/
+              git commit -m "$1" || true
+              git pull --rebase && git push && break
+              sleep 2
+            done
+          }
+
           NEXT=$(( SESSION + 1 ))
           gh workflow run grid-alpha.yml -R "${{ github.repository }}" -f session="$NEXT"
 
@@ -94,25 +105,23 @@ jobs:
             sleep 3
           done
 
+          git pull --rebase
           NOW=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
           jq --arg now "$NOW" --arg rid "$RUN_ID" --arg rnum "$RUN_NUM" \
             '.phase="RIFT_OPEN" | .transferWindowOpen=true | .telemetry={"workflow":"grid-beta.yml","runId":$rid,"runNumber":$rnum,"lastHeartbeat":$now} | .logs = (.logs + [{"type":"rift","text":"[RIFT OPEN]: ALPHA server online! Walk through the portal."}] | .[-25:])' \
             checkpoints/active/world.json > tmp.json && mv tmp.json checkpoints/active/world.json
-          git add checkpoints/active/world.json
-          git commit -m "Beta: Rift Open"
-          git pull --rebase && git push
+          push_state "Beta: Rift Open"
 
           # Transfer window (30s test; change to 1800 for 30 mins)
           sleep 30
 
+          # Pull remote changes FIRST while working tree is clean
+          git pull --rebase
           rm -rf checkpoints/fallback/*
           cp -r checkpoints/active/* checkpoints/fallback/
 
-          git pull --rebase
           NOW=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
           jq --arg now "$NOW" --arg rid "$RUN_ID" --arg rnum "$RUN_NUM" \
             '.phase="WORLD_CLOSING" | .transferWindowOpen=false | .entities[].crossed=true | .telemetry={"workflow":"grid-beta.yml","runId":$rid,"runNumber":$rnum,"lastHeartbeat":$now} | .logs = (.logs + [{"type":"rift","text":"[CLOSING]: Transfer window closed. Beta shutting down."}] | .[-25:])' \
             checkpoints/active/world.json > tmp.json && mv tmp.json checkpoints/active/world.json
-          git add checkpoints/
-          git commit -m "Beta: World Closing"
-          git pull --rebase && git push
+          push_state "Beta: World Closing"
