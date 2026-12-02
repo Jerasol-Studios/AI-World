@@ -1,7 +1,7 @@
 {
   "server": "ALPHA",
   "nextServer": "BETA",
-  "session": 5,
+  "session": 1,
   "phase": "RIFT_OPEN",
   "incomingServerReady": true,
   "gridSize": 12,
@@ -56,99 +56,99 @@
   "logs": [
     {
       "type": "rift",
-      "text": "[RIFT OPEN]: BETA server online! Walk through the portal to transfer."
-    },
-    {
-      "type": "rift",
-      "text": "[CLOSING]: All binaries migrated. Alpha shutting down."
+      "text": "[RIFT OPEN]: BETA server online! Walk through the portal."
     },
     {
       "type": "system",
-      "text": "[BETA]: Session #2 active. Welcome through the Rift."
+      "text": "[BETA]: Session #42 active (Run #84). Welcome through the Rift."
     },
     {
       "type": "rift",
-      "text": "[RIFT OPEN]: ALPHA server online! Walk through the portal to transfer."
-    },
-    {
-      "type": "rift",
-      "text": "[CLOSING]: All binaries migrated. Beta shutting down."
+      "text": "[RIFT OPEN]: ALPHA server online! Walk through the portal."
     },
     {
       "type": "system",
-      "text": "[ALPHA]: Session #3 active."
+      "text": "[ALPHA]: Session #43 active (Run #90)."
+    },
+    {
+      "type": "rift",
+      "text": "[RIFT OPEN]: BETA server online! Walk through the portal."
     },
     {
       "type": "system",
-      "text": "[ALPHA]: Session #1 active."
+      "text": "[BETA]: Session #44 active (Run #85). Welcome through the Rift."
     },
     {
       "type": "rift",
-      "text": "[RIFT OPEN]: BETA server online! Walk through the portal to transfer."
-    },
-    {
-      "type": "rift",
-      "text": "[CLOSING]: All binaries migrated. Alpha shutting down."
+      "text": "[RIFT OPEN]: ALPHA server online! Walk through the portal."
     },
     {
       "type": "system",
-      "text": "[BETA]: Session #2 active. Welcome through the Rift."
+      "text": "[ALPHA]: Session #45 active (Run #91)."
     },
     {
       "type": "rift",
-      "text": "[RIFT OPEN]: ALPHA server online! Walk through the portal to transfer."
+      "text": "[RIFT OPEN]: BETA server online! Walk through the portal."
     },
     {
       "type": "system",
-      "text": "[ALPHA]: Session #1 active."
-    },
-    {
-      "type": "rift",
-      "text": "[RIFT OPEN]: BETA server online! Walk through the portal to transfer."
-    },
-    {
-      "type": "rift",
-      "text": "[CLOSING]: All binaries migrated. Alpha shutting down."
+      "text": "[ALPHA]: Session #1 active (Run #92)."
     },
     {
       "type": "system",
-      "text": "[BETA]: Session #2 active. Welcome through the Rift."
+      "text": "[BETA]: Session #46 active (Run #86). Welcome through the Rift."
     },
     {
       "type": "rift",
-      "text": "[RIFT OPEN]: ALPHA server online! Walk through the portal to transfer."
+      "text": "[RIFT OPEN]: BETA server online! Walk through the portal."
     },
     {
       "type": "rift",
-      "text": "[CLOSING]: All binaries migrated. Beta shutting down."
+      "text": "[RIFT OPEN]: ALPHA server online! Walk through the portal."
     },
     {
       "type": "system",
-      "text": "[ALPHA]: Session #3 active."
+      "text": "[ALPHA]: Session #1 active (Run #94)."
     },
     {
       "type": "rift",
-      "text": "[RIFT OPEN]: BETA server online! Walk through the portal to transfer."
-    },
-    {
-      "type": "rift",
-      "text": "[CLOSING]: All binaries migrated. Alpha shutting down."
+      "text": "[RIFT OPEN]: BETA server online! Walk through the portal."
     },
     {
       "type": "system",
-      "text": "[BETA]: Session #4 active. Welcome through the Rift."
+      "text": "[BETA]: Session #2 active (Run #88). Welcome through the Rift."
     },
     {
       "type": "rift",
-      "text": "[RIFT OPEN]: ALPHA server online! Walk through the portal to transfer."
-    },
-    {
-      "type": "rift",
-      "text": "[CLOSING]: All binaries migrated. Beta shutting down."
+      "text": "[RIFT OPEN]: ALPHA server online! Walk through the portal."
     },
     {
       "type": "system",
-      "text": "[ALPHA]: Session #5 active (Run #67)."
+      "text": "[ALPHA]: Session #3 active (Run #95)."
+    },
+    {
+      "type": "rift",
+      "text": "[RIFT OPEN]: BETA server online! Walk through the portal."
+    },
+    {
+      "type": "system",
+      "text": "[BETA]: Session #4 active (Run #89). Welcome through the Rift."
+    },
+    {
+      "type": "rift",
+      "text": "[RIFT OPEN]: ALPHA server online! Walk through the portal."
+    },
+    {
+      "type": "system",
+      "text": "[ALPHA]: Session #5 active (Run #96)."
+    },
+    {
+      "type": "rift",
+      "text": "[RIFT OPEN]: BETA server online! Walk through the portal."
+    },
+    {
+      "type": "system",
+      "text": "[ALPHA]: Session #1 active (Run #97)."
     },
     {
       "type": "rift",
@@ -157,9 +157,9 @@
   ],
   "telemetry": {
     "workflow": "grid-alpha.yml",
-    "runId": "45952864612",
-    "runNumber": "67",
-    "lastHeartbeat": "2026-11-27T06:37:43Z"
+    "runId": "46935618615",
+    "runNumber": "97",
+    "lastHeartbeat": "2026-12-02T18:07:31Z"
   },
   "transferWindowOpen": true
 }
