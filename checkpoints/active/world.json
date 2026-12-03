@@ -2,7 +2,7 @@
   "server": "ALPHA",
   "nextServer": "BETA",
   "session": 1,
-  "phase": "RIFT_OPEN",
+  "phase": "WORLD_CLOSING",
   "incomingServerReady": true,
   "gridSize": 12,
   "entities": [
@@ -54,10 +54,6 @@
     }
   ],
   "logs": [
-    {
-      "type": "rift",
-      "text": "[RIFT OPEN]: BETA server online! Walk through the portal."
-    },
     {
       "type": "rift",
       "text": "[CLOSING]: Transfer window closed. Alpha shutting down."
@@ -153,13 +149,17 @@
     {
       "type": "rift",
       "text": "[RIFT OPEN]: BETA server online! Walk through the portal."
+    },
+    {
+      "type": "rift",
+      "text": "[CLOSING]: Transfer window closed. Alpha shutting down."
     }
   ],
   "telemetry": {
     "workflow": "grid-alpha.yml",
     "runId": "47213353593",
     "runNumber": "542",
-    "lastHeartbeat": "2026-12-03T22:06:18Z"
+    "lastHeartbeat": "2026-12-03T22:06:50Z"
   },
-  "transferWindowOpen": true
+  "transferWindowOpen": false
 }
