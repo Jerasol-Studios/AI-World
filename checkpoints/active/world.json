@@ -1,9 +1,9 @@
 {
-  "server": "BETA",
-  "nextServer": "ALPHA",
-  "session": 1530,
-  "phase": "WORLD_CLOSING",
-  "incomingServerReady": true,
+  "server": "ALPHA",
+  "nextServer": "BETA",
+  "session": 1531,
+  "phase": "ACTIVE_SIMULATION",
+  "incomingServerReady": false,
   "gridSize": 12,
   "entities": [
     {
@@ -16,7 +16,7 @@
         "vision_boost.so"
       ],
       "status": "Online",
-      "crossed": true
+      "crossed": false
     },
     {
       "id": "purist_02.x86_64",
@@ -26,7 +26,7 @@
       "compute": 19,
       "modules": [],
       "status": "Static Core",
-      "crossed": true
+      "crossed": false
     },
     {
       "id": "warden_03.x86_64",
@@ -38,7 +38,7 @@
         "compiler_forge.so"
       ],
       "status": "Patrolling",
-      "crossed": true
+      "crossed": false
     },
     {
       "id": "oracle.x86_64",
@@ -50,14 +50,10 @@
         "gemini_bridge.so"
       ],
       "status": "Observing",
-      "crossed": true
+      "crossed": false
     }
   ],
   "logs": [
-    {
-      "type": "rift",
-      "text": "[CLOSING]: Transfer window closed. Beta shutting down."
-    },
     {
       "type": "system",
       "text": "[ALPHA]: Session #1523 active (Run #1306)."
@@ -153,13 +149,17 @@
     {
       "type": "rift",
       "text": "[CLOSING]: Transfer window closed. Beta shutting down."
+    },
+    {
+      "type": "system",
+      "text": "[ALPHA]: Session #1531 active (Run #1310)."
     }
   ],
   "telemetry": {
-    "workflow": "grid-beta.yml",
-    "runId": "47639194379",
-    "runNumber": "1301",
-    "lastHeartbeat": "2026-12-06T10:37:16Z"
+    "workflow": "grid-alpha.yml",
+    "runId": "47639364031",
+    "runNumber": "1310",
+    "lastHeartbeat": "2026-12-06T10:37:21Z"
   },
   "transferWindowOpen": false
 }
