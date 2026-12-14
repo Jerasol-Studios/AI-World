@@ -156,10 +156,10 @@
     }
   ],
   "telemetry": {
-    "workflow": "grid-alpha.yml",
-    "runId": "49266887521",
-    "runNumber": "2930",
-    "lastHeartbeat": "2026-12-14T10:40:51Z"
+    "workflow": "grid-beta.yml",
+    "runId": "49267102480",
+    "runNumber": "2917",
+    "lastHeartbeat": "2026-12-14T10:41:15Z"
   },
   "transferWindowOpen": false
 }
