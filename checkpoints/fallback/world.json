@@ -1,7 +1,7 @@
 {
-  "server": "BETA",
-  "nextServer": "ALPHA",
-  "session": 4,
+  "server": "ALPHA",
+  "nextServer": "BETA",
+  "session": 5,
   "phase": "RIFT_OPEN",
   "incomingServerReady": true,
   "gridSize": 12,
@@ -54,18 +54,6 @@
     }
   ],
   "logs": [
-    {
-      "type": "rift",
-      "text": "[CLOSING]: Transfer window closed. Alpha shutting down."
-    },
-    {
-      "type": "system",
-      "text": "[BETA]: Session #800 active (Run #2916). Welcome through the Rift."
-    },
-    {
-      "type": "system",
-      "text": "[ALPHA]: Session #1 active (Run #2930)."
-    },
     {
       "type": "rift",
       "text": "[RIFT OPEN]: ALPHA server online! Walk through the portal."
@@ -153,13 +141,25 @@
     {
       "type": "rift",
       "text": "[RIFT OPEN]: ALPHA server online! Walk through the portal."
+    },
+    {
+      "type": "rift",
+      "text": "[CLOSING]: Transfer window closed. Beta shutting down."
+    },
+    {
+      "type": "system",
+      "text": "[ALPHA]: Session #5 active (Run #2935)."
+    },
+    {
+      "type": "rift",
+      "text": "[RIFT OPEN]: BETA server online! Walk through the portal."
     }
   ],
   "telemetry": {
-    "workflow": "grid-beta.yml",
-    "runId": "49592755189",
-    "runNumber": "2920",
-    "lastHeartbeat": "2026-12-15T16:44:38Z"
+    "workflow": "grid-alpha.yml",
+    "runId": "49593160875",
+    "runNumber": "2935",
+    "lastHeartbeat": "2026-12-15T16:46:34Z"
   },
   "transferWindowOpen": true
 }
