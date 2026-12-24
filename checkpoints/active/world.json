@@ -3,7 +3,7 @@
   "nextServer": "BETA",
   "session": 2751,
   "phase": "ACTIVE_SIMULATION",
-  "incomingServerReady": false,
+  "incomingServerReady": true,
   "gridSize": 12,
   "entities": [
     {
@@ -156,10 +156,10 @@
     }
   ],
   "telemetry": {
-    "workflow": "grid-alpha.yml",
-    "runId": "51663079856",
-    "runNumber": "5528",
-    "lastHeartbeat": "2026-12-24T20:40:19Z"
+    "workflow": "grid-beta.yml",
+    "runId": "51663347775",
+    "runNumber": "5507",
+    "lastHeartbeat": "2026-12-24T20:40:32Z"
   },
   "transferWindowOpen": false
 }
