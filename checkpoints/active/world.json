@@ -2,7 +2,7 @@
   "server": "BETA",
   "nextServer": "ALPHA",
   "session": 716,
-  "phase": "ACTIVE_SIMULATION",
+  "phase": "RIFT_OPEN",
   "incomingServerReady": true,
   "gridSize": 12,
   "entities": [
@@ -54,10 +54,6 @@
     }
   ],
   "logs": [
-    {
-      "type": "system",
-      "text": "[BETA]: Session #708 active (Run #7087). Welcome through the Rift."
-    },
     {
       "type": "rift",
       "text": "[RIFT OPEN]: ALPHA server online! Walk through the portal."
@@ -153,13 +149,17 @@
     {
       "type": "system",
       "text": "[BETA]: Session #716 active (Run #7091). Welcome through the Rift."
+    },
+    {
+      "type": "rift",
+      "text": "[RIFT OPEN]: ALPHA server online! Walk through the portal."
     }
   ],
   "telemetry": {
-    "workflow": "grid-alpha.yml",
-    "runId": "52889316468",
-    "runNumber": "7117",
-    "lastHeartbeat": "2026-12-31T02:50:44Z"
+    "workflow": "grid-beta.yml",
+    "runId": "52889091333",
+    "runNumber": "7091",
+    "lastHeartbeat": "2026-12-31T02:50:46Z"
   },
-  "transferWindowOpen": false
+  "transferWindowOpen": true
 }
